@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mood Garden Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button id="musicToggle" class="music-toggle-btn">🔇</button>
+    <button id="themeToggle" class="theme-toggle-btn">☀️</button>
+
+    <audio id="bgMusic" loop>
+        <source src="Marconi Union song.mp4" type="audio/mpeg">
+    </audio>
+
+    <div class="sky-background-global">
+        <div id="moodSunContainer" class="mood-sun-container">
+            <div class="sun-body"></div>
+        </div>
+        <div class="clouds-container">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+            <div class="cloud cloud-4"></div>
+            <div id="skyDrawingContainer"></div>
+        </div>
+    </div>
+
+    <div class="flower-field"></div> 
+
+    <div id="transitionOverlay" class="transition-overlay">
+        <div class="transition-content">
+            <div class="loading-flower">🌸</div>
+            <p id="transitionText">กำลังเตรียมพื้นที่สวนของคุณ...</p>
+        </div>
+    </div>
+
+    <div id="homeScreen" class="screen active">
+        <div class="screen-content">
+            <div class="text-group">
+                <h1 class="main-title">สวนแห่งความรู้สึกยินดีต้อนรับ</h1>
+                <p class="sub-title">May your day be as bright as your smile.😊 <span class="heart-icon">❤️</span></p>
+            </div>
+            <div class="home-buttons">
+                <button id="startJournalBtn" class="primary-btn">เริ่มบันทึกความรู้สึก</button>
+                <button id="clearGardenBtn" class="reset-btn">ล้างสวนดอกไม้ 🗑️</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="journalScreen" class="screen">
+        <div class="screen-content journal-layout">
+            <button id="backBtn" class="back-btn">⬅️ กลับ</button>
+            <div class="drawing-layout">
+                <div class="canvas-wrapper"><canvas id="paintCanvas"></canvas></div>
+                <div class="right-controls">
+                    <div class="mood-selector vertical">
+                        <div class="mood-option" data-mood="สุข" style="background-color: #f7d048;">😊 มีความสุข</div>
+                        <div class="mood-option" data-mood="เศร้า" style="background-color: #55acfd;">😢 เศร้า</div>
+                        <div class="mood-option" data-mood="กังวล" style="background-color: #72db83;">😐 กังวล</div>
+                        <div class="mood-option" data-mood="โกรธ" style="background-color: #ef4c4c;">😡 โกรธ</div>
+                    </div>
+                    <div class="brush-tools-panel">
+                        <div class="brush-buttons">
+                            <button id="btnEraser">ยางลบ</button>
+                            <button id="btnPen" class="active">ปากกา</button>
+                        </div>
+                        <input type="color" id="colorPicker" value="#000000">
+                        <div class="size-slider-group">
+                            <span class="slider-label">ขนาดเส้น:</span>
+                            <input type="range" id="lineWidthPicker" min="1" max="25" value="5">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <textarea id="diaryText" placeholder="เขียนความรู้สึกของคุณที่นี่..."></textarea>
+            
+            <div class="final-controls">
+                <button id="btnClearCanvas" class="clear-btn">ล้างรูปวาด</button>
+                <button id="saveBtn" class="primary-btn-save">บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="viewEntryModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalDate" class="modal-date"></h2>
+            <div class="modal-body">
+                <img id="modalCanvasImg" src="" class="modal-image">
+                <div class="modal-text-group">
+                    <h3>ความรู้สึก: <span id="modalMoodText"></span></h3>
+                    <p id="modalDiaryText" class="modal-diary"></p>
+                </div>
+            </div>
+            <button id="downloadCardBtn" class="download-card-btn">ดาวน์โหลดเป็นการ์ด 🌸</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

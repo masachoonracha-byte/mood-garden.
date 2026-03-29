@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;700&family=Mitr:wght@300;400;600&display=swap');
+
+:root {
+    --primary-color: #5dacef;
+    --accent-color: #ff5c73;
+    --sky-top: #87cefa; 
+    --sky-bottom: #e0f4ff;
+    --hill-color: #7acc80; 
+}
+
+* { font-family: 'Mitr', sans-serif !important; box-sizing: border-box; }
+textarea, .modal-diary, .sub-title, #transitionText { font-family: 'Mali', cursive !important; }
+
+body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; transition: background 0.5s ease; }
+
+/* --- ส่วนปุ่มควบคุมที่มุมขวา --- */
+
+.theme-toggle-btn {
+    position: fixed; 
+    top: 20px; 
+    right: 20px; 
+    z-index: 1001;
+    background: white; 
+    border: none; 
+    width: 50px; 
+    height: 50px;
+    border-radius: 50%; 
+    font-size: 24px; 
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    transition: 0.3s;
+}
+
+.music-toggle-btn {
+    position: fixed; 
+    top: 85px; 
+    right: 20px; 
+    z-index: 1001;
+    background: white; 
+    border: none; 
+    width: 50px; 
+    height: 50px;
+    border-radius: 50%; 
+    font-size: 20px; 
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    transition: 0.3s;
+}
+
+.music-toggle-btn:hover, .theme-toggle-btn:hover {
+    transform: scale(1.1);
+}
+
+/* --- พื้นหลังและองค์ประกอบ --- */
+
+.sky-background-global {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+    z-index: -1; overflow: hidden; transition: 0.8s;
+}
+
+.sky-background-global::before {
+    content: ''; position: absolute; bottom: -20%; left: -50%; width: 200%; height: 60%; 
+    background-color: var(--hill-color); border-radius: 50%; z-index: 5;
+    box-shadow: inset 0 30px 60px rgba(255, 255, 255, 0.4); transition: 0.8s;
+}
+
+.flower-field { 
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%; 
+    pointer-events: none; 
+    z-index: 998; 
+}
+
+.flower-with-leaves-svg { 
+    position: absolute; 
+    cursor: pointer; 
+    z-index: 999; 
+    pointer-events: auto; 
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+}
+
+.flower-with-leaves-svg:hover { 
+    transform: translate(-50%, -50%) scale(1.5) rotate(15deg) !important; 
+    z-index: 1000 !important; 
+}
+
+.mood-sun-container {
+    position: absolute; bottom: 35%; left: 50%; transform: translateX(-50%);
+    width: 280px; height: 140px; z-index: 1; pointer-events: none; transition: 0.8s;
+}
+
+.sun-body {
+    position: absolute; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, #ffefba 0%, #ffc107 100%);
+    border-radius: 140px 140px 0 0;
+    box-shadow: 0 0 70px rgba(255, 193, 7, 0.4); transition: 0.8s;
+}
+
+/* Night Mode */
+body.night-mode .sky-background-global { background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%); }
+body.night-mode .sky-background-global::before { background-color: #2d4a3e; box-shadow: inset 0 30px 60px rgba(0, 0, 0, 0.3); }
+body.night-mode .sun-body { background: linear-gradient(to bottom, #f0f0f0 0%, #bdc3c7 100%); box-shadow: 0 0 50px rgba(255, 255, 255, 0.3); border-radius: 50%; height: 280px; transform: translateY(-50%); }
+body.night-mode .main-title { color: #e0e0e0; text-shadow: 2px 2px 0px #1a1a2e; }
+body.night-mode .sub-title { background: #16213e; color: #ffd166; }
+body.night-mode .music-toggle-btn, body.night-mode .theme-toggle-btn { background: #1a1a2e; color: white; }
+
+/* --- อนิเมชั่น --- */
+
+.sparkle { position: absolute; width: 2px; height: 14px; background: white; border-radius: 10px; opacity: 0; z-index: 10; animation: sparkleAnim 3.5s ease-in-out infinite; }
+.sparkle::after { content: ''; position: absolute; width: 100%; height: 100%; background: white; transform: rotate(90deg); border-radius: 10px; }
+@keyframes sparkleAnim { 0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 0.7; } }
+
+.transition-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); display: none; z-index: 2000; align-items: center; justify-content: center; }
+.transition-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+.loading-flower { font-size: 60px; animation: spin 2s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+.clouds-container { position: absolute; top: 0; left: 0; width: 100%; height: 40%; pointer-events: none; z-index: 2; }
+
+/* --- แก้ไข: ลำดับชั้นก้อนเมฆวาดภาพ --- */
+#skyDrawingContainer { 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+    pointer-events: none; z-index: 4; /* อยู่หลังข้อความ (z-index 20) */
+    overflow: hidden; 
+}
+
+.cloud { position: absolute; width: 120px; height: 40px; background: #fff; border-radius: 50px; opacity: 0.8; }
+.cloud::after { content: ''; position: absolute; background: #fff; border-radius: 50%; width: 60px; height: 60px; top: -30px; left: 20px; }
+.cloud::before { content: ''; position: absolute; background: #fff; border-radius: 50%; width: 50px; height: 50px; top: -20px; left: 55px; }
+.cloud-1 { top: 10%; left: 5%; animation: float-in-place 6s ease-in-out infinite; }
+.cloud-2 { top: 25%; left: 30%; animation: float-in-place 8s ease-in-out infinite reverse; }
+.cloud-3 { top: 8%; left: 55%; animation: float-in-place 7s ease-in-out infinite; }
+.cloud-4 { top: 20%; right: 5%; animation: float-in-place 9s ease-in-out infinite reverse; }
+@keyframes float-in-place { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+/* --- Screens --- */
+
+.screen { display: none; width: 100%; height: 100vh; position: relative; z-index: 10; }
+.screen.active { display: block; }
+.screen-content { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 0 40px 0; }
+/* --- แก้ไข: ให้ข้อความอยู่หน้าก้อนเมฆเสมอ --- */
+.text-group { 
+    text-align: center; 
+    margin-top: 20px; 
+    z-index: 20; /* อยู่ Layer บนสุดของฉากหน้า */
+    position: relative; 
+}
+.main-title { color: #5a77cc; font-size: 32px; text-shadow: 2px 2px 0px #fff; margin: 0; font-weight: 600; }
+.sub-title { background: #fff; color: #ff85a2; padding: 8px 25px; border-radius: 25px; display: inline-block; margin-top: 10px; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+.journal-layout { justify-content: flex-start; gap: 15px; }
+.back-btn { align-self: flex-start; margin-left: 20px; background: none; border: none; font-size: 24px; cursor: pointer; color: #5a77cc; z-index: 11; }
+
+.drawing-layout { display: flex; gap: 10px; width: 95%; max-width: 700px; z-index: 10; }
+.canvas-wrapper { flex: 1; background: white; border-radius: 15px; height: 280px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); overflow: hidden; }
+canvas { width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+
+.right-controls { display: flex; flex-direction: column; gap: 10px; width: 150px; }
+.mood-selector { background: white; padding: 10px; border-radius: 15px; display: flex; flex-direction: column; gap: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.mood-option { padding: 8px; border-radius: 8px; color: white; font-size: 12px; cursor: pointer; font-weight: 600; text-align: center; transition: 0.2s; }
+.mood-option.active { outline: 3px solid #333; transform: scale(1.05); }
+
+.brush-tools-panel { background: white; padding: 10px; border-radius: 15px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.brush-buttons { display: flex; gap: 4px; }
+.brush-buttons button { flex: 1; padding: 5px; font-size: 11px; cursor: pointer; border-radius: 5px; border: 1px solid #ddd; background: #fff; }
+.brush-buttons button.active { background: #333; color: white; border-color: #333; }
+
+textarea { width: 90%; max-width: 700px; height: 80px; border-radius: 15px; border: 1px solid #eee; padding: 15px; font-size: 18px; outline: none; box-shadow: 0 4px 10px rgba(0,0,0,0.05); z-index: 10; resize: none; background: rgba(255,255,255,0.9); }
+
+.primary-btn { background: white; color: var(--accent-color); border: 3px solid var(--accent-color); padding: 12px 35px; border-radius: 30px; font-size: 18px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 10px rgba(255,92,115,0.2); }
+.primary-btn-save { background: #ff85a2; color: white; border: none; padding: 12px 50px; border-radius: 25px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 10px rgba(255,133,162,0.3); z-index: 10; }
+.reset-btn { background: rgba(255,255,255,0.6); border: none; padding: 8px 15px; border-radius: 20px; font-size: 11px; cursor: pointer; color: #444; backdrop-filter: blur(2px); margin-top: 10px; }
+
+/* --- แก้ไข: ก้อนเมฆวาดรูป --- */
+.sky-cloud-frame { 
+    position: absolute; width: 140px; height: 45px; 
+    background: rgba(255, 255, 255, 0.95); /* ขุ่นนิดๆ ให้ดูละมุน */
+    border-radius: 50px; display: flex; align-items: center; justify-content: center; 
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1); cursor: pointer; 
+    z-index: 4; 
+    animation: floatLeftToRight 35s linear infinite; 
+    pointer-events: auto; /* ให้กดเมฆได้ */
+}
+.sky-cloud-frame::before { content: ''; position: absolute; background: inherit; border-radius: 50%; z-index: -1; width: 70px; height: 70px; top: -35px; left: 20px; }
+.sky-cloud-frame::after { content: ''; position: absolute; background: inherit; border-radius: 50%; z-index: -1; width: 60px; height: 60px; top: -25px; left: 65px; }
+.sky-drawing-img { width: 80%; height: 100%; object-fit: contain; border-radius: 12px; }
+
+@keyframes floatLeftToRight { from { transform: translateX(-250px); } to { transform: translateX(120vw); } }
+
+.modal { display: none; position: fixed; z-index: 3000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; backdrop-filter: blur(3px); }
+.modal.active { display: flex; }
+.modal-content { background: white; padding: 25px; border-radius: 25px; width: 85%; max-width: 380px; text-align: center; position: relative; }
+.modal-image { width: 100%; border-radius: 15px; margin-bottom: 15px; border: 1px solid #eee; }
+.download-card-btn { background: #5dacef; color: white; border: none; padding: 12px; border-radius: 25px; width: 100%; cursor: pointer; font-weight: 600; margin-top: 10px; }
+
+@media (max-width: 500px) { .drawing-layout { flex-direction: column; } .right-controls { width: 100%; flex-direction: row; } .canvas-wrapper { height: 220px; } .main-title { font-size: 24px; } }
